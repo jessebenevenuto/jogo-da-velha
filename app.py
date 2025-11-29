@@ -1,5 +1,3 @@
-import os
-
 # Exemplo resumido da criação de um tabuleiro:
 # tabuleiro = [ ['' for _ in range(3)] for _ in range(3)]
 
@@ -101,7 +99,7 @@ while True:
     print()
     print('⛔ Jogada inválida! Apenas os seguintes números inteiros [0|1|2] são suportados.')
 
-  os.system('clear')
+  print()
   displayBoard()
   
   if hasChampion() or hasOld():
