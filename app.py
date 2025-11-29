@@ -1,3 +1,6 @@
+# Exemplo resumido da criação de um tabuleiro:
+# tabuleiro = [ ['' for _ in range(3)] for _ in range(3)]
+
 board = [
           [' ', ' ', ' '],
           [' ', ' ', ' '],
@@ -17,14 +20,18 @@ def displayBoard():
   print()
 
 def toPlay(row, column):
+  if board[row][column] != ' ':
+    print()
+    print("⛔ Jogada inválida! Essa posição já foi ocupada, escolha outra jogada e tente novamente.")
+    return player
+
   board[row][column] = player
-  if player == 'x':
-    return 'o'
-  else:
-    return 'x'
+  return 'o' if player == 'x' else 'x'
 
-player = toPlay(0,0)
-player = toPlay(1,1)
-
-
-displayBoard()
+while True:
+  print()
+  row = int(input(f'[Player {player}] - Escolha sua linha [0|1|2]: '))
+  column = int(input(f'[Player {player}] - Escolha sua coluna [0|1|2]: '))
+  player = toPlay(row, column)
+  print()
+  displayBoard()
